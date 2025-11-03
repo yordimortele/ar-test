@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Markerloze AR Test</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.3.2/aframe/build/aframe-ar.js"></script>
+    <style>
+      body { margin: 0; overflow: hidden; }
+      #startButton {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 2;
+        background: #007bff;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="startButton">Start AR</button>
+
+    <a-scene
+      vr-mode-ui="enabled: false"
+      embedded
+      arjs="sourceType: webcam; debugUIEnabled: false;"
+      renderer="logarithmicDepthBuffer: true;"
+    >
+      <a-entity camera></a-entity>
+
+      <a-box 
+        id="myBox"
+        position="0 0 -2"
+        rotation="0 45 0"
+        material="color: red; opacity: 0.9;">
+      </a-box>
+
+      <a-text
+        id="myText"
+        value="Werkorder stap 1: Controleer remmen"
+        position="0 0.8 -2"
+        align="center"
+        color="white"
+        width="3">
+      </a-text>
+    </a-scene>
+
+    <script>
+      const startButton = document.getElementById('startButton');
+      startButton.addEventListener('click', () => {
+        document.querySelector('a-scene').components.arjs.start();
+        startButton.style.display = 'none';
+      });
+    </script>
+  </body>
+</html>
